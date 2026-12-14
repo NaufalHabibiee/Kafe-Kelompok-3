@@ -6,10 +6,10 @@ Proyek UAS Dasar Pemrograman. Aplikasi konsol berbahasa C.
 
 | Nama | Bagian | File |
 |---|---|---|
-| Opal (ketua) | Menu utama, validasi input, kelola menu | `main.c`, `data.h`, `fitur1.c` |
-| Jonathan | File CSV, kelola pelanggan | `file.c`, `fitur2.c` |
-| Martin | Buat pesanan, ubah status, rekursi | `fitur3.c`, `fitur4.c` |
-| Ipal | Cari/urutkan menu, laporan penjualan | `fitur5.c`, `fitur6.c` |
+| Opal (ketua) | Menu utama, validasi input, kelola menu | `main.c`, `data.h`, `kelola_menu.c` |
+| Jonathan | File CSV, kelola pelanggan | `file_csv.c`, `pelanggan.c` |
+| Martin | Buat pesanan, ubah status, rekursi | `pesanan.c`, `status.c` |
+| Ipal | Cari/urutkan menu, laporan penjualan | `cari_urut.c`, `laporan.c` |
 
 ## Alur kerja
 
