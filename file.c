@@ -1,13 +1,3 @@
-/*
- * file.c - baca dan simpan data kafe ke file CSV.
- *
- * Format file (baris pertama adalah header, dilewati saat dibaca):
- *   menu.csv      : id,nama,kategori,harga,stok,jumlahIsi,isiPaket
- *                   isiPaket = ID dipisah titik koma, kosong jika bukan paket
- *   pelanggan.csv : id,nama,telepon
- *   pesanan.csv   : id,idPelanggan,total,status,jumlahItem,item
- *                   item = idMenu:jumlah dipisah titik koma
- */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -18,8 +8,6 @@
 #define MAKS_KOLOM   8
 #define NILAI_BESAR  2000000000
 
-/* Baca satu baris tanpa karakter newline.
- * Return 1 jika berhasil, 0 jika EOF, -1 jika baris terlalu panjang. */
 static int bacaBaris(FILE *f, char *buf, size_t ukuran)
 {
     size_t panjang;
@@ -42,8 +30,6 @@ static int bacaBaris(FILE *f, char *buf, size_t ukuran)
     return 1;
 }
 
-/* Pecah baris di tempat menurut pemisah. Kolom kosong tetap dihitung.
- * Return jumlah kolom, atau -1 jika lebih dari maks. */
 static int pecah(char *baris, char pemisah, char *kolom[], int maks)
 {
     int n = 0;
@@ -65,7 +51,6 @@ static int pecah(char *baris, char pemisah, char *kolom[], int maks)
     return n;
 }
 
-/* Ubah teks menjadi int dalam rentang [min, max]. Return 1 jika valid. */
 static int keInt(const char *s, long min, long max, int *hasil)
 {
     char *akhir;
@@ -83,8 +68,6 @@ static int keInt(const char *s, long min, long max, int *hasil)
     return 1;
 }
 
-/* Buka file untuk dibaca dan buang baris header.
- * Return 0 jika siap, 1 jika file belum ada, -1 jika gagal dibuka. */
 static int bukaBaca(const char *nama, FILE **f)
 {
     char buf[MAKS_BARIS];
