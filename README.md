@@ -1,25 +1,31 @@
 # Sistem Kafe
 
-Proyek UAS Dasar Pemrograman. Aplikasi konsol berbahasa C untuk kasir dan pengelola kafe: kelola menu dan pelanggan, buat pesanan, cari dan urutkan menu, serta laporan penjualan.
+Tugas UAS Dasar Pemrograman kelompok 3. Program kasir kafe sederhana pakai bahasa C, jalan di terminal. Bisa buat atur menu, data pelanggan, pesanan, cari/urutkan menu, sama lihat laporan penjualan.
 
-## Anggota
+## Pembagian
 
-| Nama | Bagian | File |
-|---|---|---|
-| Opal | Menu utama, validasi input, kelola menu | `main.c`, `data.h`, `fitur1.c` |
-| Jonathan | Baca/simpan CSV, kelola pelanggan | `file.c`, `fitur2.c` |
-| Martin | Buat pesanan, ubah status, rekursi | `fitur3.c`, `fitur4.c` |
-| Ipal | Cari dan urutkan menu, laporan penjualan | `fitur5.c`, `fitur6.c` |
+- Opal: menu utama, cek inputan, kelola menu (main.c, data.h, fitur1.c)
+- Jonathan: simpan/baca file CSV dan pelanggan (file.c, fitur2.c)
+- Martin: buat pesanan sama ubah statusnya, termasuk yang rekursif (fitur3.c, fitur4.c)
+- Ipal: cari, urutkan menu, dan laporan (fitur5.c, fitur6.c)
 
-## Alur kerja
+## Cara jalanin
 
-```bash
-git pull
+```
 gcc -Wall -Wextra *.c -o app
-git add <file-kamu>
-git commit -m "Pesan singkat"
+./app
+```
+
+Data baru kesimpan ke file CSV waktu pilih menu 0 (simpan dan keluar), jadi jangan langsung ditutup.
+
+## Kalau mau ngerjain
+
+```
+git pull
+git add namafile.c
+git commit -m "isi perubahannya"
 git pull
 git push
 ```
 
-Satu file satu pemilik. Detail struct, format CSV, dan daftar fungsi ada di `KESEPAKATAN.md`. Contoh file data disimpan di `data/`.
+Kerjain file masing-masing aja biar ga bentrok. Format CSV sama daftar fungsinya ada di KESEPAKATAN.md.
