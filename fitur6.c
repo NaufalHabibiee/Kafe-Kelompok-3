@@ -27,6 +27,10 @@ void tampilLaporanPenjualan(const DataKafe *data) {
     int terjualPerMenu[MAKS_MENU];
     memset(terjualPerMenu, 0, sizeof(terjualPerMenu));
 
+    /* baris = kategori (minuman, makanan, paket), kolom = status pesanan */
+    int rekap[3][3];
+    memset(rekap, 0, sizeof(rekap));
+
     for (int i = 0; i < data->jumlahPesanan; i++) {
         const Pesanan *p = &data->pesanan[i];
 
@@ -38,7 +42,7 @@ void tampilLaporanPenjualan(const DataKafe *data) {
             pesananSelesai++;
         }
 
-        /* Hitung pendapatan dari pesanan yang tidak dibatalkan (semua status tercatat) */
+        /* semua status dihitung, termasuk yang belum selesai */
         totalPendapatan += p->total;
 
         for (int j = 0; j < p->jumlahItem; j++) {
@@ -46,6 +50,7 @@ void tampilLaporanPenjualan(const DataKafe *data) {
             if (idxMenu >= 0) {
                 int qty = p->item[j].jumlah;
                 terjualPerMenu[idxMenu] += qty;
+                rekap[data->menu[idxMenu].kategori][p->status] += qty;
 
                 long long subtotalItem = (long long)data->menu[idxMenu].harga * qty;
                 if (data->menu[idxMenu].kategori == KAT_MINUMAN) {
@@ -69,6 +74,18 @@ void tampilLaporanPenjualan(const DataKafe *data) {
     printf("Pendapatan Makanan  : Rp%lld\n", pendapatanMakanan);
     printf("Pendapatan Paket    : Rp%lld\n", pendapatanPaket);
     printf("Total Pendapatan    : Rp%lld\n", totalPendapatan);
+    printf("--------------------------------------------------------\n");
+
+    const char *namaKat[3] = {"Minuman", "Makanan", "Paket"};
+    printf("Jumlah terjual per kategori dan status:\n");
+    printf("%-10s %10s %10s %10s\n", "Kategori", "Menunggu", "Dibuat", "Selesai");
+    for (int k = 0; k < 3; k++) {
+        printf("%-10s", namaKat[k]);
+        for (int s = 0; s < 3; s++) {
+            printf(" %10d", rekap[k][s]);
+        }
+        printf("\n");
+    }
     printf("--------------------------------------------------------\n");
 
     printf("Rekap Terjual per Menu:\n");

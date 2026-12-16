@@ -1,0 +1,9 @@
+id,nama,kategori,harga,stok,jumlahIsi,isiPaket
+1,Kopi Susu,0,18000,25,0,
+2,Es Teh Manis,0,8000,40,0,
+3,Americano,0,20000,20,0,
+4,Roti Bakar Coklat,1,15000,15,0,
+5,Nasi Goreng,1,25000,12,0,
+6,Kentang Goreng,1,15000,18,0,
+7,Paket Sarapan,2,30000,10,2,1;4
+8,Paket Makan Siang,2,30000,8,2,5;2
