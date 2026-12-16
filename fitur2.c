@@ -1,6 +1,3 @@
-/*
- * fitur2.c - kelola pelanggan: tampil, tambah, ubah, hapus.
- */
 #include <stdio.h>
 #include <string.h>
 #include <ctype.h>
@@ -8,7 +5,6 @@
 
 #define MIN_DIGIT_TELEPON 8
 
-/* Index pelanggan dengan ID tertentu, -1 jika tidak ada. */
 static int cariIndeksPelanggan(const DataKafe *data, int id)
 {
     int i;
@@ -21,7 +17,6 @@ static int cariIndeksPelanggan(const DataKafe *data, int id)
     return -1;
 }
 
-/* ID baru = ID terbesar saat ini + 1, jadi tidak pernah bentrok. */
 static int idPelangganBerikutnya(const DataKafe *data)
 {
     int i;
@@ -35,7 +30,6 @@ static int idPelangganBerikutnya(const DataKafe *data)
     return terbesar + 1;
 }
 
-/* Valid: angka saja (boleh diawali +), minimal 8 digit, muat di buffer. */
 static int teleponValid(const char *telepon)
 {
     const char *p = telepon;
@@ -53,7 +47,6 @@ static int teleponValid(const char *telepon)
     return digit >= MIN_DIGIT_TELEPON && strlen(telepon) < MAKS_TELEPON;
 }
 
-/* Minta nomor telepon sampai valid. Return 1 jika berhasil, 0 jika EOF. */
 static int bacaTelepon(const char *prompt, char *hasil, size_t ukuran)
 {
     char buf[MAKS_TELEPON];
